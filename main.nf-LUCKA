@@ -3,7 +3,7 @@ process ALIGN {
 	tag "mapping on $name using $task.cpus CPUs and $task.memory memory"
         publishDir "${params.outDirectory}/${sample.run}/mapped/", mode:'copy'
 
-        label "l_cpu"
+        label "xl_cpu"
         label "l_mem"
 
         shell:
@@ -187,8 +187,8 @@ workflow {
      . view()
 
 aligned = ALIGN(rawfastq)
-starfusion = STARfusion(rawfastq)
-arriba = ARRIBAfusion(aligned)
+//starfusion = STARfusion(rawfastq)
+//arriba = ARRIBAfusion(aligned)
 
 exprese = Featurecounts(aligned)
 exprese_collected = exprese

@@ -3,7 +3,7 @@ process ALIGN {
 	tag "mapping on $name using $task.cpus CPUs and $task.memory memory"
         publishDir "${params.outDirectory}/${sample.run}/mapped/", mode:'copy'
 
-        label "l_cpu"
+        label "xl_cpu"
         label "l_mem"
 
         shell:
@@ -50,8 +50,8 @@ process ARRIBAfusion {
         tag "mapping on $name using $task.cpus CPUs and $task.memory memory"
         publishDir "${params.outDirectory}/${sample.run}/arriba/", mode:'copy'
 
-        label "m_cpu"
-        label "m_mem"
+        label "l_cpu"
+        label "l_mem"
 
         shell:
        '/bin/bash'
@@ -76,7 +76,7 @@ process STARfusion {
         tag "mapping on $name using $task.cpus CPUs and $task.memory memory"
         publishDir "${params.outDirectory}/${sample.run}/starfusion/", mode:'copy'
 
-        label "l_cpu"
+        label "xl_cpu"
         label "l_mem"
 
         shell:
